@@ -162,6 +162,8 @@ footer p{max-width:26em;margin-top:8px}
  .bento picture{margin-left:20px}
  .bento p{font-size:15.5px;margin-top:4px}
  .bento img,.bento .w4 img{aspect-ratio:3/2;object-fit:cover;object-position:0 0}
+ .shot[data-phone]{aspect-ratio:4/3;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+ .shot[data-phone] img,.shot[data-phone] .clip{width:100%;height:100%;object-fit:cover;object-position:100% 50%;border-radius:0}
  .more{display:flex;gap:14px;margin:0 -20px;padding:0 20px 8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
  .more::-webkit-scrollbar{display:none}
  .more li{flex:0 0 82%;scroll-snap-align:center}
@@ -219,17 +221,17 @@ footer p{max-width:26em;margin-top:8px}
 
 <section id="beside"><div class="wrap feat">
   <div class="say"><span class="label">Panes</span><h2>Side by side.</h2><p>A page, a document, a canvas and a chat share one window, split any way you like.</p></div>
-  <figure class="shot" data-clip="beside"><picture><source media="(prefers-color-scheme:dark)" srcset="app-beside-dark.webp"><img src="app-beside.webp" width="2000" height="1250" loading="lazy" alt="A brief open as a document, a page it describes and a chat side by side in one window. The chat has answered a question about both"></picture></figure>
+  <figure class="shot" data-clip="beside" data-phone><picture><source media="(prefers-color-scheme:dark)" srcset="app-beside-dark.webp"><img src="app-beside.webp" width="2000" height="1250" loading="lazy" alt="A brief open as a document, a page it describes and a chat side by side in one window. The chat has answered a question about both"></picture></figure>
 </div></section>
 
 <section id="collect"><div class="wrap feat">
   <div class="say"><span class="label">Research</span><h2>Pick what you find.</h2><p>Drag a post, a picture or a passage from a web page. It lands on your canvas as a card that keeps its source.</p></div>
-  <figure class="shot" data-clip="pick"><picture><source media="(prefers-color-scheme:dark)" srcset="app-pick-dark.webp"><img src="app-pick.webp" width="2000" height="1250" loading="lazy" alt="A web page of posts beside the canvas. A small red flower stands beside one post, grass runs along it, and two posts already sit on the canvas as cards"></picture></figure>
+  <figure class="shot" data-clip="pick" data-phone><picture><source media="(prefers-color-scheme:dark)" srcset="app-pick-dark.webp"><img src="app-pick.webp" width="2000" height="1250" loading="lazy" alt="A web page of posts beside the canvas. A small red flower stands beside one post, grass runs along it, and two posts already sit on the canvas as cards"></picture></figure>
 </div></section>
 
 <section id="canvas"><div class="wrap feat">
   <div class="say"><span class="label">Sort</span><h2>Lay it out.</h2><p>Paste a list and split it into sticky notes. Move them around, then turn them into a document.</p></div>
-  <figure class="shot plain" data-clip="group-canvas"><picture><source media="(prefers-color-scheme:dark)" srcset="still-group-canvas-dark.webp"><img src="still-group-canvas.webp" width="1280" height="800" loading="lazy" alt="Four sticky notes selected on the canvas and added to a new document beside it"></picture></figure>
+  <figure class="shot plain" data-clip="group-canvas" data-phone><picture><source media="(prefers-color-scheme:dark)" srcset="still-group-canvas-dark.webp"><img src="still-group-canvas.webp" width="1280" height="800" loading="lazy" alt="Four sticky notes selected on the canvas and added to a new document beside it"></picture></figure>
 </div></section>
 
 <section id="write"><div class="wrap feat">
@@ -244,12 +246,12 @@ footer p{max-width:26em;margin-top:8px}
 
 <section id="help"><div class="wrap feat">
   <div class="say"><span class="label">Help</span><h2>Ask when you want.</h2><p>One box reaches the Orchestrator from any project, and shows its work as a single line. ⌘J hides it.</p></div>
-  <figure class="shot" data-clip="orchestrator"><picture><source media="(prefers-color-scheme:dark)" srcset="app-orchestrator-dark.webp"><img src="app-orchestrator.webp" width="2000" height="1250" loading="lazy" alt="The Orchestrator box at the bottom of the window. Its status line reads “Writing index.html” and a small meadow grows along it"></picture></figure>
+  <figure class="shot" data-clip="orchestrator" data-phone><picture><source media="(prefers-color-scheme:dark)" srcset="app-orchestrator-dark.webp"><img src="app-orchestrator.webp" width="2000" height="1250" loading="lazy" alt="The Orchestrator box at the bottom of the window. Its status line reads “Writing index.html” and a small meadow grows along it"></picture></figure>
 </div></section>
 
 <section id="prototypes"><div class="wrap feat">
   <div class="say"><span class="label">Make</span><h2>Ask for the thing.</h2><p>Describe a page and Grove builds one you can click through. Earlier versions are kept.</p></div>
-  <figure class="shot" data-clip="ask"><picture><source media="(prefers-color-scheme:dark)" srcset="app-prototype-dark.webp"><img src="app-prototype.webp" width="2000" height="1250" loading="lazy" alt="A booking page prototype open in a pane beside the canvas it was asked for from"></picture></figure>
+  <figure class="shot" data-clip="ask" data-phone><picture><source media="(prefers-color-scheme:dark)" srcset="app-prototype-dark.webp"><img src="app-prototype.webp" width="2000" height="1250" loading="lazy" alt="A booking page prototype open in a pane beside the canvas it was asked for from"></picture></figure>
 </div></section>
 
 <section id="more"><div class="wrap">
@@ -343,7 +345,9 @@ if (still.matches) {
   $('#pick').onclick = e => { const b = e.target.closest('button'); if (b) { current = +b.id.slice(5); show(); v.currentTime = START[current] + .05; v.play().catch(() => {}); } };
   // Every other picture with a clip plays it while it is on screen.
   document.querySelectorAll('.bento [data-card]').forEach(p => film(p, 'card-' + p.dataset.card + (dark.matches ? '-dark' : '') + '.mp4', true));
-  document.querySelectorAll('.shot[data-clip]').forEach(f => film(f, 'clip-' + f.dataset.clip + (dark.matches ? '-dark' : '') + '.mp4', true));
+  // On a phone, the sections that have one play a closer cut of their clip, without the sidebar.
+  const phone = matchMedia('(max-width:560px)').matches;
+  document.querySelectorAll('.shot[data-clip]').forEach(f => film(f, (phone && f.hasAttribute('data-phone') ? 'phone-' : 'clip-') + f.dataset.clip + (dark.matches ? '-dark' : '') + '.mp4', true));
 }
 show();
 }
